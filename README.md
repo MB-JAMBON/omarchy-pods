@@ -58,6 +58,9 @@ trigger it before audio connects, so a shell restart with an already-open case
 stays quiet. Battery updates do not replay it, and a 15-second cooldown merges
 the opening and the following audio connection into one card.
 
+The connection card requires Omarchy 4.5 or newer and follows the shell's
+display language, with English as the fallback.
+
 ## What it shows
 
 - **Battery** for the left pod, the right pod and the case, each with a charging

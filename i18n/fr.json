@@ -1,0 +1,11 @@
+{
+  "card.previewTitle": "%1 · aperçu",
+  "card.animationPreview": "Prévisualisation de l’animation",
+  "card.connected": "Connectés à ce PC",
+  "card.caseOpen": "Boîtier ouvert",
+  "card.detected": "AirPods détectés",
+  "battery.left": "Gauche",
+  "battery.right": "Droite",
+  "battery.headset": "Casque",
+  "battery.case": "Boîtier"
+}

@@ -23,6 +23,11 @@ Item {
   readonly property int animationEnd: showMaxModel ? 7800 : 8500
   readonly property int lowBatteryPercent: 20
 
+  Translations {
+    id: strings
+    directory: Qt.resolvedUrl("i18n")
+  }
+
   readonly property var targetScreen: Quickshell.screens.find(screen =>
     Hyprland.focusedMonitor && screen.name === Hyprland.focusedMonitor.name) || Quickshell.screens[0]
 
@@ -157,7 +162,7 @@ Item {
           Layout.fillWidth: true
           Layout.rightMargin: Style.space(16)
           text: root.previewOnly
-            ? (root.showMaxModel ? "AirPods Max · aperçu" : "AirPods Pro · aperçu")
+            ? strings.t("card.previewTitle").arg(root.showMaxModel ? "AirPods Max" : "AirPods Pro")
             : root.pods && root.pods.deviceName ? root.pods.deviceName : "AirPods"
           textFormat: Text.PlainText
           color: Color.popups.text
@@ -168,10 +173,10 @@ Item {
         }
         Text {
           Layout.fillWidth: true
-          text: root.previewOnly ? "Prévisualisation de l’animation"
-            : root.pods && root.pods.connected ? "Connectés à ce PC"
-            : root.pods && root.pods.lidState === Model.LID_OPEN ? "Boîtier ouvert"
-            : "AirPods détectés"
+          text: root.previewOnly ? strings.t("card.animationPreview")
+            : root.pods && root.pods.connected ? strings.t("card.connected")
+            : root.pods && root.pods.lidState === Model.LID_OPEN ? strings.t("card.caseOpen")
+            : strings.t("card.detected")
           color: Color.accent
           font.family: Style.font.family
           font.pixelSize: Style.font.bodySmall
@@ -247,8 +252,7 @@ Item {
                 : modelData === "left" ? root.pods.leftPod
                 : modelData === "right" ? root.pods.rightPod
                 : modelData === "headset" ? root.pods.headsetBattery : root.pods.caseBattery
-              label: modelData === "left" ? "Gauche" : modelData === "right" ? "Droite"
-                : modelData === "headset" ? "Casque" : "Boîtier"
+              label: strings.t("battery." + modelData)
             }
           }
         }
